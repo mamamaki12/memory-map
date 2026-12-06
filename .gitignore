@@ -4,3 +4,11 @@ dist/
 # npm run build（scripts/prepare-*.mjs）が作るファイル
 public/city-boundaries.json
 public/icon-landscape-*.png
+
+# 規格の最小セット（My海馬 20_開発/アプリ開発の規格.md）
+.env
+.next/
+build/
+.DS_Store
+*.log
+.vercel/
