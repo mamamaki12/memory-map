@@ -1,7 +1,8 @@
+# main ではビルドとテストだけ。prd に入ったときだけ GitHub Pages に公開する。
 name: Build and deploy Memory Map
 on:
   push:
-    branches: [main]
+    branches: [main, prd]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -25,11 +26,11 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/prd'
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/prd'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
