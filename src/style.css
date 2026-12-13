@@ -1,668 +1,2926 @@
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#203d37;background:var(--c-bg)}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--c-line);border-radius:13px;background:white;color:#203d37;padding:11px 16px;min-height:44px}button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eaaa50;outline-offset:3px}[hidden]{display:none!important}header{height:86px;padding:0 34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--c-divider);background:#fff}.brand{display:flex;gap:12px;align-items:center;font-size:23px;font-weight:750;text-decoration:none;color:inherit;letter-spacing:-.7px}.brand small{display:block;font-size:11px;letter-spacing:2px;color:var(--c-muted);margin-top:3px}.logo{display:block;width:45px;height:45px;flex-shrink:0;object-fit:contain;border-radius:15px}main{display:grid;grid-template-columns:330px 1fr;height:calc(100dvh - 86px)}aside{padding:32px 24px 18px;display:flex;flex-direction:column;min-height:0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--c-muted);font-weight:700}h1{font-size:36px;line-height:1.5;font-weight:650;letter-spacing:1px;margin:16px 0}p{line-height:1.8}.intro p{font-size:13px;color:var(--c-muted);margin:0 0 28px}.section-title{display:flex;justify-content:space-between;align-items:center}.section-title h2{font-size:15px}.section-title span{font-size:12px;background:var(--c-tint);padding:5px 10px;border-radius:20px}.list{overflow:auto;flex:1;min-height:100px}.empty{border:1px dashed var(--c-line);border-radius:15px;text-align:center;padding:30px 8px;font-size:13px;color:var(--c-muted)}.privacy{font-size:12px;color:var(--c-muted);margin:18px 0 0}.map-wrap{position:relative;min-height:0}#map{height:100%;width:100%;background:#e8ede4}.map-tools{position:absolute;top:22px;right:22px;z-index:500;display:flex;gap:8px}.map-tools button{box-shadow:0 3px 14px #23472b16;font-size:13px}.capture-bar{position:absolute;z-index:500;bottom:32px;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:10px;white-space:nowrap}.primary{background:#167766;color:#fff;border:0;font-weight:650;box-shadow:0 6px 20px #135a4930}.capture-bar .primary{padding:17px 40px;border-radius:30px;font-size:16px}.capture-bar>span{font-size:11px;background:#ffffffdf;padding:5px 12px;border-radius:20px}.photo-pin{background:white;padding:4px;border-radius:12px;box-shadow:0 3px 12px #233c3650;position:relative}.photo-pin:after{content:"";position:absolute;bottom:-8px;left:23px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid white}.photo-pin img{width:54px;height:54px;object-fit:cover;border-radius:8px;display:block}.memory{width:100%;display:flex;text-align:left;align-items:center;gap:12px;margin:8px 0;padding:8px;border:0;background:#fff}.memory img{width:58px;height:58px;object-fit:cover;border-radius:10px}.memory span{min-width:0;font-size:13px;overflow-wrap:anywhere}.memory small{display:block;color:var(--c-muted);font-size:12px;margin-top:5px}dialog{border:0;border-radius:22px;max-width:440px;width:calc(100% - 30px);padding:22px;box-shadow:0 20px 80px #0003;max-height:90dvh;overflow:auto}dialog::backdrop{background:#142e296b;backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.dialog-head h2{font-size:19px;margin:0;overflow-wrap:anywhere}.dialog-head button{border:0;font-size:24px;padding:0;width:44px;height:44px;flex-shrink:0}dialog img{width:100%;max-height:42dvh;object-fit:contain;background:var(--c-bg);border-radius:12px}label{display:block;font-size:12px;margin-top:15px}input{width:100%;padding:12px;border:1px solid var(--c-line);border-radius:10px;margin-top:7px}#location-label,#detail-date{font-size:12px;color:var(--c-muted)}#save{display:block;width:100%;margin-top:15px}.quiet{background:var(--c-bg);font-size:12px}.danger{color:var(--c-danger);margin-top:12px;font-size:12px}#status{position:fixed;z-index:2000;left:50%;top:92px;transform:translateX(-50%);max-width:90vw;background:#203d37;color:white;padding:12px 20px;border-radius:12px;font-size:13px;box-shadow:0 5px 20px #0002;margin:0}#status:empty{display:none}.leaflet-control-attribution{font-size:9px!important}@media(max-width:700px){header{height:72px;padding:0 16px}.brand{font-size:19px}.logo{width:36px;height:36px;border-radius:12px}main{height:calc(100dvh - 72px);display:flex;flex-direction:column-reverse}.map-wrap{flex:1;min-height:240px}aside{height:175px;padding:8px 16px;flex-shrink:0}.intro,.privacy{display:none}.section-title h2{margin:4px 0}.list{display:flex;gap:10px;overflow-x:auto;min-height:0}.memory{min-width:180px;width:180px;margin:6px 0}.empty{margin:5px 0;width:100%;padding:10px}.capture-bar{bottom:24px}.capture-bar>span{display:none}.capture-bar .primary{padding:13px 28px}.map-tools{top:14px;right:12px}.leaflet-control-zoom{margin-top:14px!important}#status{top:78px}aside{padding-bottom:max(8px,env(safe-area-inset-bottom))}}
-
-#root{height:100%}
-.current-location-dot{filter:drop-shadow(0 1px 3px #174ea660)}
-
-/* Mobile memories drawer: fixed geometry independent of list text size. */
-.memories-toggle,.memories-backdrop{display:none}
-@media(max-width:700px){
-  :root{--memories-peek:64px;--bottom-inset:env(safe-area-inset-bottom,0px)}
-  main{display:block;position:relative;padding-bottom:calc(var(--memories-peek) + var(--bottom-inset));overflow:hidden}
-  .map-wrap{height:100%;min-height:0;isolation:isolate}
-  aside.memories-panel{
-    position:fixed;inset:auto 0 0;z-index:1100;
-    height:min(65dvh,520px);max-height:calc(100dvh - 80px);
-    padding:0 12px var(--bottom-inset);background:var(--c-bg);
-    border-radius:22px 22px 0 0;box-shadow:0 -4px 24px #203d3720;
-    transform:translateY(calc(100% - var(--memories-peek) - var(--bottom-inset)));
-    transition:transform .25s ease;overflow:hidden;
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
+  color: #203d37;
+  background: var(--c-bg);
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid var(--c-line);
+  border-radius: 13px;
+  background: white;
+  color: #203d37;
+  padding: 11px 16px;
+  min-height: 44px;
+}
+button:hover {
+  filter: brightness(0.96);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #eaaa50;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  height: 86px;
+  padding: 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--c-divider);
+  background: #fff;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 750;
+  text-decoration: none;
+  color: inherit;
+  letter-spacing: -0.7px;
+}
+.brand small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--c-muted);
+  margin-top: 3px;
+}
+.logo {
+  display: block;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 15px;
+}
+main {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  height: calc(100dvh - 86px);
+}
+aside {
+  padding: 32px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--c-muted);
+  font-weight: 700;
+}
+h1 {
+  font-size: 36px;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: 1px;
+  margin: 16px 0;
+}
+p {
+  line-height: 1.8;
+}
+.intro p {
+  font-size: 13px;
+  color: var(--c-muted);
+  margin: 0 0 28px;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-title h2 {
+  font-size: 15px;
+}
+.section-title span {
+  font-size: 12px;
+  background: var(--c-tint);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.list {
+  overflow: auto;
+  flex: 1;
+  min-height: 100px;
+}
+.empty {
+  border: 1px dashed var(--c-line);
+  border-radius: 15px;
+  text-align: center;
+  padding: 30px 8px;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+.privacy {
+  font-size: 12px;
+  color: var(--c-muted);
+  margin: 18px 0 0;
+}
+.map-wrap {
+  position: relative;
+  min-height: 0;
+}
+#map {
+  height: 100%;
+  width: 100%;
+  background: #e8ede4;
+}
+.map-tools {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 500;
+  display: flex;
+  gap: 8px;
+}
+.map-tools button {
+  box-shadow: 0 3px 14px #23472b16;
+  font-size: 13px;
+}
+.capture-bar {
+  position: absolute;
+  z-index: 500;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  white-space: nowrap;
+}
+.primary {
+  background: #167766;
+  color: #fff;
+  border: 0;
+  font-weight: 650;
+  box-shadow: 0 6px 20px #135a4930;
+}
+.capture-bar .primary {
+  padding: 17px 40px;
+  border-radius: 30px;
+  font-size: 16px;
+}
+.capture-bar > span {
+  font-size: 11px;
+  background: #ffffffdf;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.photo-pin {
+  background: white;
+  padding: 4px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #233c3650;
+  position: relative;
+}
+.photo-pin:after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 23px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 9px solid white;
+}
+.photo-pin img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.memory {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 8px;
+  border: 0;
+  background: #fff;
+}
+.memory img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.memory span {
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.memory small {
+  display: block;
+  color: var(--c-muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+dialog {
+  border: 0;
+  border-radius: 22px;
+  max-width: 440px;
+  width: calc(100% - 30px);
+  padding: 22px;
+  box-shadow: 0 20px 80px #0003;
+  max-height: 90dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #142e296b;
+  backdrop-filter: blur(3px);
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.dialog-head h2 {
+  font-size: 19px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dialog-head button {
+  border: 0;
+  font-size: 24px;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+dialog img {
+  width: 100%;
+  max-height: 42dvh;
+  object-fit: contain;
+  background: var(--c-bg);
+  border-radius: 12px;
+}
+label {
+  display: block;
+  font-size: 12px;
+  margin-top: 15px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  margin-top: 7px;
+}
+#location-label,
+#detail-date {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+#save {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+}
+.quiet {
+  background: var(--c-bg);
+  font-size: 12px;
+}
+.danger {
+  color: var(--c-danger);
+  margin-top: 12px;
+  font-size: 12px;
+}
+#status {
+  position: fixed;
+  z-index: 2000;
+  left: 50%;
+  top: 92px;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  background: #203d37;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 5px 20px #0002;
+  margin: 0;
+}
+#status:empty {
+  display: none;
+}
+.leaflet-control-attribution {
+  font-size: 9px !important;
+}
+@media (max-width: 700px) {
+  header {
+    height: 72px;
+    padding: 0 16px;
   }
-  aside.memories-panel.is-open{transform:translateY(0)}
-  .memories-panel .section-title{display:none}
-  .memories-toggle{
-    position:relative;display:flex;align-items:center;gap:10px;
-    flex:0 0 var(--memories-peek);height:var(--memories-peek);min-height:0;
-    width:100%;padding:14px 0 0;border:0;background:transparent;
-    border-radius:0;text-align:left;line-height:1.2;overflow:hidden;
+  .brand {
+    font-size: 19px;
   }
-  .sheet-handle{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:4px;background:#bccbc1;border-radius:4px}
-  .sheet-title{font-size:1rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .sheet-count{font-size:.75rem;white-space:nowrap;background:var(--c-tint);padding:4px 9px;border-radius:16px}
-  .sheet-chevron{margin-left:auto;flex-shrink:0;font-size:24px}
-  .memories-panel .list{
-    display:block;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;
-    padding-bottom:12px;visibility:hidden;
+  .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
   }
-  .memories-panel.is-open .list{visibility:visible}
-  .memories-panel .memory{width:100%;min-width:0;margin:8px 0;align-items:flex-start}
-  .memories-panel .memory img{flex-shrink:0}
-  .memories-panel .memory span{font-size:.875rem}
-  .memories-panel .memory small{font-size:.75rem}
-  .memories-panel .empty{font-size:.875rem}
-  .memories-backdrop{
-    display:block;position:fixed;inset:72px 0 0;z-index:1000;
-    border:0;border-radius:0;padding:0;background:#142e292b;
+  main {
+    height: calc(100dvh - 72px);
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .map-wrap {
+    flex: 1;
+    min-height: 240px;
+  }
+  aside {
+    height: 175px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+  }
+  .intro,
+  .privacy {
+    display: none;
+  }
+  .section-title h2 {
+    margin: 4px 0;
+  }
+  .list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    min-height: 0;
+  }
+  .memory {
+    min-width: 180px;
+    width: 180px;
+    margin: 6px 0;
+  }
+  .empty {
+    margin: 5px 0;
+    width: 100%;
+    padding: 10px;
+  }
+  .capture-bar {
+    bottom: 24px;
+  }
+  .capture-bar > span {
+    display: none;
+  }
+  .capture-bar .primary {
+    padding: 13px 28px;
+  }
+  .map-tools {
+    top: 14px;
+    right: 12px;
+  }
+  .leaflet-control-zoom {
+    margin-top: 14px !important;
+  }
+  #status {
+    top: 78px;
+  }
+  aside {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }
-@media(prefers-reduced-motion:reduce){aside.memories-panel{transition:none}}
-.settings-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;box-shadow:none;flex-shrink:0}
-.settings-item{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;padding:16px;background:var(--c-bg)}
-.settings-item span{font-weight:650}
-.settings-item small,.settings-note{font-size:13px;color:var(--c-muted);line-height:1.7}
-@media(max-width:700px){
-  .memories-toggle{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-  aside.memories-panel{transform:translateY(calc(100% - var(--memories-peek) - var(--bottom-inset) + var(--drawer-drag,0px)))}
-  aside.memories-panel.is-open{transform:translateY(var(--drawer-drag,0px))}
-  aside.memories-panel.is-dragging{transition:none}
-  .memories-panel.is-dragging .memories-toggle{cursor:grabbing}
-  .memories-panel.is-dragging .list{visibility:visible}
+
+#root {
+  height: 100%;
+}
+.current-location-dot {
+  filter: drop-shadow(0 1px 3px #174ea660);
+}
+
+/* Mobile memories drawer: fixed geometry independent of list text size. */
+.memories-toggle,
+.memories-backdrop {
+  display: none;
+}
+@media (max-width: 700px) {
+  :root {
+    --memories-peek: 64px;
+    --bottom-inset: env(safe-area-inset-bottom, 0px);
+  }
+  main {
+    display: block;
+    position: relative;
+    padding-bottom: calc(var(--memories-peek) + var(--bottom-inset));
+    overflow: hidden;
+  }
+  .map-wrap {
+    height: 100%;
+    min-height: 0;
+    isolation: isolate;
+  }
+  aside.memories-panel {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1100;
+    height: min(65dvh, 520px);
+    max-height: calc(100dvh - 80px);
+    padding: 0 12px var(--bottom-inset);
+    background: var(--c-bg);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -4px 24px #203d3720;
+    transform: translateY(calc(100% - var(--memories-peek) - var(--bottom-inset)));
+    transition: transform 0.25s ease;
+    overflow: hidden;
+  }
+  aside.memories-panel.is-open {
+    transform: translateY(0);
+  }
+  .memories-panel .section-title {
+    display: none;
+  }
+  .memories-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 var(--memories-peek);
+    height: var(--memories-peek);
+    min-height: 0;
+    width: 100%;
+    padding: 14px 0 0;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    text-align: left;
+    line-height: 1.2;
+    overflow: hidden;
+  }
+  .sheet-handle {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    background: #bccbc1;
+    border-radius: 4px;
+  }
+  .sheet-title {
+    font-size: 1rem;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .sheet-count {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    background: var(--c-tint);
+    padding: 4px 9px;
+    border-radius: 16px;
+  }
+  .sheet-chevron {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 24px;
+  }
+  .memories-panel .list {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 12px;
+    visibility: hidden;
+  }
+  .memories-panel.is-open .list {
+    visibility: visible;
+  }
+  .memories-panel .memory {
+    width: 100%;
+    min-width: 0;
+    margin: 8px 0;
+    align-items: flex-start;
+  }
+  .memories-panel .memory img {
+    flex-shrink: 0;
+  }
+  .memories-panel .memory span {
+    font-size: 0.875rem;
+  }
+  .memories-panel .memory small {
+    font-size: 0.75rem;
+  }
+  .memories-panel .empty {
+    font-size: 0.875rem;
+  }
+  .memories-backdrop {
+    display: block;
+    position: fixed;
+    inset: 72px 0 0;
+    z-index: 1000;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: #142e292b;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  aside.memories-panel {
+    transition: none;
+  }
+}
+.settings-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.settings-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  background: var(--c-bg);
+}
+.settings-item span {
+  font-weight: 650;
+}
+.settings-item small,
+.settings-note {
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .memories-toggle {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  aside.memories-panel {
+    transform: translateY(
+      calc(100% - var(--memories-peek) - var(--bottom-inset) + var(--drawer-drag, 0px))
+    );
+  }
+  aside.memories-panel.is-open {
+    transform: translateY(var(--drawer-drag, 0px));
+  }
+  aside.memories-panel.is-dragging {
+    transition: none;
+  }
+  .memories-panel.is-dragging .memories-toggle {
+    cursor: grabbing;
+  }
+  .memories-panel.is-dragging .list {
+    visibility: visible;
+  }
 }
 
 /* The notice participates in layout instead of covering map controls. */
-#root{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-header{flex-shrink:0}
-main{height:auto;flex:1;min-height:0}
-.install-notice{display:flex;align-items:center;gap:10px;padding:12px 24px;background:var(--c-tint);border-bottom:1px solid var(--c-line);flex-shrink:0;max-height:30dvh;overflow:auto}
-.install-message{flex:1;min-width:0}
-.install-message strong{font-size:14px}
-.install-message p{font-size:12px;line-height:1.5;margin:4px 0 0}
-.install-dismiss{border:0;background:transparent;font-size:22px;padding:0;width:44px;flex-shrink:0}
-.settings-item{margin-top:12px}
-.settings-result{font-size:13px;line-height:1.7;color:#167766}
-.settings-result:empty{display:none}
-@media(max-width:700px){
-  main{height:auto}
-  .install-notice{padding:8px 12px;gap:6px}
-  .install-message strong{font-size:12px}
-  .install-message p{font-size:11px}
-  .install-notice .quiet{padding:8px;white-space:nowrap;flex-shrink:0}
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header {
+  flex-shrink: 0;
+}
+main {
+  height: auto;
+  flex: 1;
+  min-height: 0;
+}
+.install-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--c-tint);
+  border-bottom: 1px solid var(--c-line);
+  flex-shrink: 0;
+  max-height: 30dvh;
+  overflow: auto;
+}
+.install-message {
+  flex: 1;
+  min-width: 0;
+}
+.install-message strong {
+  font-size: 14px;
+}
+.install-message p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+.install-dismiss {
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  padding: 0;
+  width: 44px;
+  flex-shrink: 0;
+}
+.settings-item {
+  margin-top: 12px;
+}
+.settings-result {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #167766;
+}
+.settings-result:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  main {
+    height: auto;
+  }
+  .install-notice {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .install-message strong {
+    font-size: 12px;
+  }
+  .install-message p {
+    font-size: 11px;
+  }
+  .install-notice .quiet {
+    padding: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 }
 
 /* Fixed inner geometry prevents Leaflet image constraints from leaving a right-hand gap. */
-.photo-pin{width:62px;height:82px;padding:4px;box-sizing:border-box}
-.photo-pin-caption{display:block;width:54px;height:20px;line-height:20px;font-size:10px;font-weight:650;text-align:center;color:#203d37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leaflet-container .photo-pin img{display:block;width:54px!important;height:54px!important;min-width:54px;max-width:none!important;max-height:none!important;object-fit:cover;margin:0;border-radius:8px}
+.photo-pin {
+  width: 62px;
+  height: 82px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.photo-pin-caption {
+  display: block;
+  width: 54px;
+  height: 20px;
+  line-height: 20px;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: center;
+  color: #203d37;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.leaflet-container .photo-pin img {
+  display: block;
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 8px;
+}
 
 /* Animate inside the icon so Leaflet keeps ownership of its positioning transform. */
-.location-sonar-icon{pointer-events:none!important;background:none;border:0}
-.location-sonar{position:relative;width:100px;height:100px;pointer-events:none}
-.location-sonar-dot{position:absolute;left:40px;top:40px;width:20px;height:20px;background:#4285f4;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #174ea660;z-index:1}
-.location-sonar-ring{position:absolute;left:0;top:0;width:100px;height:100px;border:1px solid #4285f48c;background:#4285f41c;border-radius:50%;opacity:0;animation:location-sonar-wave 3s linear infinite}
-.location-sonar-ring:nth-child(2){animation-delay:-1s}
-.location-sonar-ring:nth-child(3){animation-delay:-2s}
-@keyframes location-sonar-wave{
-  0%{transform:scale(.2);opacity:.65}
-  75%{opacity:.15}
-  100%{transform:scale(1);opacity:0}
+.location-sonar-icon {
+  pointer-events: none !important;
+  background: none;
+  border: 0;
 }
-@media(prefers-reduced-motion:reduce){
-  .location-sonar-ring{animation:none;transform:scale(.6);opacity:.15}
-  .location-sonar-ring:nth-child(n+2){display:none}
+.location-sonar {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+}
+.location-sonar-dot {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 20px;
+  height: 20px;
+  background: #4285f4;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #174ea660;
+  z-index: 1;
+}
+.location-sonar-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  border: 1px solid #4285f48c;
+  background: #4285f41c;
+  border-radius: 50%;
+  opacity: 0;
+  animation: location-sonar-wave 3s linear infinite;
+}
+.location-sonar-ring:nth-child(2) {
+  animation-delay: -1s;
+}
+.location-sonar-ring:nth-child(3) {
+  animation-delay: -2s;
+}
+@keyframes location-sonar-wave {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .location-sonar-ring {
+    animation: none;
+    transform: scale(0.6);
+    opacity: 0.15;
+  }
+  .location-sonar-ring:nth-child(n + 2) {
+    display: none;
+  }
 }
 
-.header-actions{display:flex;align-items:center;gap:8px}
-.friends-button{font-size:13px;padding:8px 12px;background:var(--c-tint);border:0}
-.friend-dialog{max-width:540px}
-.friend-panel p,.friend-section p{font-size:13px;line-height:1.7}
-.friend-panel form{margin:16px 0}
-.friend-panel form button{margin-top:10px}
-.friend-section{padding:16px 0;border-top:1px solid var(--c-line)}
-.friend-section h3{font-size:16px;margin:0 0 12px}
-.friend-code{display:block;font-size:13px;overflow-wrap:anywhere;background:var(--c-tint);padding:12px;border-radius:10px;margin-bottom:8px}
-.friend-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--c-divider)}
-.friend-row>span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px}
-.friend-row button{flex-shrink:0;font-size:12px;padding:8px 10px}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.friends-button {
+  font-size: 13px;
+  padding: 8px 12px;
+  background: var(--c-tint);
+  border: 0;
+}
+.friend-dialog {
+  max-width: 540px;
+}
+.friend-panel p,
+.friend-section p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.friend-panel form {
+  margin: 16px 0;
+}
+.friend-panel form button {
+  margin-top: 10px;
+}
+.friend-section {
+  padding: 16px 0;
+  border-top: 1px solid var(--c-line);
+}
+.friend-section h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.friend-code {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  background: var(--c-tint);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-divider);
+}
+.friend-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.friend-row button {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 8px 10px;
+}
 /* Requests waiting for an answer come first, on a light colour. */
-.friend-incoming{background:#fff6e6;border-top:0;border-radius:14px;padding:14px 14px 4px;margin-bottom:8px}
-.friend-incoming .friend-row:last-child{border-bottom:0}
+.friend-incoming {
+  background: #fff6e6;
+  border-top: 0;
+  border-radius: 14px;
+  padding: 14px 14px 4px;
+  margin-bottom: 8px;
+}
+.friend-incoming .friend-row:last-child {
+  border-bottom: 0;
+}
 /* Logging out sits at the end, apart from the everyday buttons. */
-.friend-account{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font-size:12px;color:var(--c-muted)}
+.friend-account {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--c-muted);
+}
 /* Share rows: a small picture so unnamed photos can be told apart (grey until it is ready). */
-.friend-photo-row{gap:12px;padding:8px 0}
-.friend-row>.friend-thumb{flex:0 0 48px;width:48px;height:48px;border-radius:10px;background:var(--c-tint);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--c-muted)}
-.friend-thumb img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;background:none}
-.friend-row>span small{display:block;color:var(--c-muted);font-size:12px;margin-top:2px}
-.friend-message{position:sticky;bottom:0;z-index:2;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--c-tint);color:var(--c-success);font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 6px 18px #23472b26}
-.friend-message.is-error{background:#fbeceb;color:var(--c-danger)}
-.friend-message:empty{display:none}
-.friend-state{padding:16px 0;border-top:1px solid var(--c-line)}
-.friend-state p{margin:0 0 10px}
-.friend-problem{color:var(--c-danger);font-weight:600}
-@media(max-width:700px){.header-actions{gap:2px}.friends-button{padding:8px}.brand{font-size:17px}.brand small{letter-spacing:1px}}
+.friend-photo-row {
+  gap: 12px;
+  padding: 8px 0;
+}
+.friend-row > .friend-thumb {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--c-tint);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+}
+.friend-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  background: none;
+}
+.friend-row > span small {
+  display: block;
+  color: var(--c-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.friend-message {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--c-tint);
+  color: var(--c-success);
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px #23472b26;
+}
+.friend-message.is-error {
+  background: #fbeceb;
+  color: var(--c-danger);
+}
+.friend-message:empty {
+  display: none;
+}
+.friend-state {
+  padding: 16px 0;
+  border-top: 1px solid var(--c-line);
+}
+.friend-state p {
+  margin: 0 0 10px;
+}
+.friend-problem {
+  color: var(--c-danger);
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .header-actions {
+    gap: 2px;
+  }
+  .friends-button {
+    padding: 8px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand small {
+    letter-spacing: 1px;
+  }
+}
 
-main.photo-map-hidden{display:none}
-main.photo-map-hidden .memories-panel{display:none}
-.conquest-view{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
-.conquest-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 24px;background:var(--c-bg);flex-shrink:0}
-.conquest-summary h2{font-size:19px;margin:5px 0}
-.conquest-summary>strong{font-size:30px;margin-left:auto}
-.conquest-summary strong small{font-size:13px;font-weight:400}
-.conquest-summary progress{width:100%;height:8px;accent-color:#167766}
-.conquest-summary>span{font-size:12px;color:var(--c-muted)}
-.conquest-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 20px;background:white;flex-shrink:0}
-.conquest-tools label{display:flex;align-items:center;gap:8px;margin:0}
-.conquest-tools select{padding:8px;border:1px solid var(--c-line);border-radius:10px;font:inherit;color:inherit;background:white}
-.conquest-tools button{min-height:36px;padding:8px 10px;font-size:12px}
-.conquest-legend{display:flex;align-items:center;gap:6px;font-size:11px;margin-left:auto}
-.conquest-legend i{width:10px;height:10px;background:#24ae82;border-radius:3px}
-.conquest-legend i.unvisited{background:#e4ece7;border:1px solid #98afa6;margin-left:8px}
-.conquest-map-wrap{position:relative;flex:1;min-height:100px}
-.conquest-map{width:100%;height:100%}
-.conquest-loading{position:absolute;top:15px;left:50%;transform:translateX(-50%);z-index:800;background:white;border-radius:12px;padding:12px;width:max-content;max-width:90%;font-size:13px}
-.conquest-city{position:absolute;bottom:15px;left:15px;z-index:800;width:260px;max-width:calc(100% - 30px);background:#fff;padding:16px;border-radius:16px;box-shadow:0 4px 20px #203d3720}
-.conquest-city h3{margin:5px 0 12px;font-size:22px}
-.conquest-city strong{color:#167766;font-size:14px}
-.conquest-city p{font-size:12px;margin:6px 0 0}
-.conquest-close{position:absolute;right:2px;top:2px;border:0;background:transparent;font-size:20px;padding:0;width:44px;height:44px}
-.conquest-footer{padding:8px 20px;background:var(--c-bg);flex-shrink:0;max-height:18dvh;overflow:auto}
-.conquest-footer>span{font-size:13px;font-weight:650}
-.conquest-footer p{font-size:12px;line-height:1.6;margin:4px 0}
-@media(max-width:700px){.conquest-summary{padding:10px 14px}.conquest-summary h2{font-size:15px}.conquest-tools{padding:6px 12px}.conquest-legend{width:100%;margin-left:0}.conquest-summary>strong{font-size:25px}}
-
+main.photo-map-hidden {
+  display: none;
+}
+main.photo-map-hidden .memories-panel {
+  display: none;
+}
+.conquest-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.conquest-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 16px 24px;
+  background: var(--c-bg);
+  flex-shrink: 0;
+}
+.conquest-summary h2 {
+  font-size: 19px;
+  margin: 5px 0;
+}
+.conquest-summary > strong {
+  font-size: 30px;
+  margin-left: auto;
+}
+.conquest-summary strong small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.conquest-summary progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #167766;
+}
+.conquest-summary > span {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.conquest-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 20px;
+  background: white;
+  flex-shrink: 0;
+}
+.conquest-tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.conquest-tools select {
+  padding: 8px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+.conquest-tools button {
+  min-height: 36px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.conquest-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  margin-left: auto;
+}
+.conquest-legend i {
+  width: 10px;
+  height: 10px;
+  background: #24ae82;
+  border-radius: 3px;
+}
+.conquest-legend i.unvisited {
+  background: #e4ece7;
+  border: 1px solid #98afa6;
+  margin-left: 8px;
+}
+.conquest-map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 100px;
+}
+.conquest-map {
+  width: 100%;
+  height: 100%;
+}
+.conquest-loading {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 800;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  width: max-content;
+  max-width: 90%;
+  font-size: 13px;
+}
+.conquest-city {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  z-index: 800;
+  width: 260px;
+  max-width: calc(100% - 30px);
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #203d3720;
+}
+.conquest-city h3 {
+  margin: 5px 0 12px;
+  font-size: 22px;
+}
+.conquest-city strong {
+  color: #167766;
+  font-size: 14px;
+}
+.conquest-city p {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+.conquest-close {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+}
+.conquest-footer {
+  padding: 8px 20px;
+  background: var(--c-bg);
+  flex-shrink: 0;
+  max-height: 18dvh;
+  overflow: auto;
+}
+.conquest-footer > span {
+  font-size: 13px;
+  font-weight: 650;
+}
+.conquest-footer p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+@media (max-width: 700px) {
+  .conquest-summary {
+    padding: 10px 14px;
+  }
+  .conquest-summary h2 {
+    font-size: 15px;
+  }
+  .conquest-tools {
+    padding: 6px 12px;
+  }
+  .conquest-legend {
+    width: 100%;
+    margin-left: 0;
+  }
+  .conquest-summary > strong {
+    font-size: 25px;
+  }
+}
 
 /* Header actions never shrink; the app name gives way instead. */
-.header-actions{flex-shrink:0}
-.brand{min-width:0}
-.brand>span{min-width:0}
-@media(max-width:380px){
-  header{padding:0 10px;gap:6px}
-  .brand{gap:6px;font-size:15px}
-  .brand small{font-size:9px;letter-spacing:0}
+.header-actions {
+  flex-shrink: 0;
+}
+.brand {
+  min-width: 0;
+}
+.brand > span {
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  header {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+  .brand small {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
 }
 
 /* Compact conquest controls leave most of the screen to the map. */
-.quest-dashboard{flex-shrink:0;padding:8px 14px;background:#fff;border-bottom:1px solid var(--c-divider)}
-.quest-progress-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.quest-progress-row h2{font-size:15px;margin:0 auto 0 0}
-.quest-progress-row strong{font-size:21px;white-space:nowrap}
-.quest-progress-row small{font-size:12px;font-weight:400}
-.quest-progress-row>span{font-size:12px;color:var(--c-muted)}
-.quest-progress-row progress{width:100%;height:4px;accent-color:#167766}
-.quest-filter-row{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
-.quest-filter-row select{flex:1;min-width:90px;max-width:220px;min-height:44px;padding:6px 8px;border:1px solid var(--c-line);border-radius:10px;font:inherit;font-size:14px;color:inherit;background:white;margin:0}
-.quest-filter-row button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;flex-shrink:0}
-.quest-legend{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;white-space:nowrap}
-.quest-legend i{width:9px;height:9px;background:#24ae82;border-radius:2px}
-.quest-legend i.unvisited{background:#e4ece7;border:1px solid #98afa6;margin-left:5px}
-.quest-info{flex-shrink:0;background:var(--c-bg);padding:0 14px env(safe-area-inset-bottom,0px);max-height:30dvh;overflow:auto}
-.quest-info summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;list-style:none}
-.quest-info summary::-webkit-details-marker{display:none}
-.quest-info summary>span:first-child{font-weight:650}
-.quest-info-label{margin-left:auto;color:var(--c-muted)}
-.quest-info summary::after{content:'⌃';font-size:18px}
-.quest-info[open] summary::after{content:'⌄'}
-.quest-info-body{padding-bottom:8px}
-.quest-info-body p{font-size:12px;line-height:1.6;margin:5px 0}
-.quest-info summary:focus-visible,.quest-filter-row select:focus-visible{outline:3px solid #eaaa50;outline-offset:2px}
-.locate-fab{position:absolute;right:22px;bottom:32px;z-index:500;width:48px;height:48px;min-height:48px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:#fff;color:#167766;box-shadow:0 3px 14px #203d3730}
-.locate-fab[aria-busy=true] svg{animation:locate-pulse 1s ease-in-out infinite}
-@keyframes locate-pulse{50%{opacity:.35}}
-@media(max-width:700px){.locate-fab{right:12px;bottom:90px}.quest-dashboard{padding:6px 12px}.quest-info{padding-left:12px;padding-right:12px}}
-@media(prefers-reduced-motion:reduce){.locate-fab[aria-busy=true] svg{animation:none}}
+.quest-dashboard {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--c-divider);
+}
+.quest-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quest-progress-row h2 {
+  font-size: 15px;
+  margin: 0 auto 0 0;
+}
+.quest-progress-row strong {
+  font-size: 21px;
+  white-space: nowrap;
+}
+.quest-progress-row small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.quest-progress-row > span {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.quest-progress-row progress {
+  width: 100%;
+  height: 4px;
+  accent-color: #167766;
+}
+.quest-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+.quest-filter-row select {
+  flex: 1;
+  min-width: 90px;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: white;
+  margin: 0;
+}
+.quest-filter-row button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.quest-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.quest-legend i {
+  width: 9px;
+  height: 9px;
+  background: #24ae82;
+  border-radius: 2px;
+}
+.quest-legend i.unvisited {
+  background: #e4ece7;
+  border: 1px solid #98afa6;
+  margin-left: 5px;
+}
+.quest-info {
+  flex-shrink: 0;
+  background: var(--c-bg);
+  padding: 0 14px env(safe-area-inset-bottom, 0px);
+  max-height: 30dvh;
+  overflow: auto;
+}
+.quest-info summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  list-style: none;
+}
+.quest-info summary::-webkit-details-marker {
+  display: none;
+}
+.quest-info summary > span:first-child {
+  font-weight: 650;
+}
+.quest-info-label {
+  margin-left: auto;
+  color: var(--c-muted);
+}
+.quest-info summary::after {
+  content: '⌃';
+  font-size: 18px;
+}
+.quest-info[open] summary::after {
+  content: '⌄';
+}
+.quest-info-body {
+  padding-bottom: 8px;
+}
+.quest-info-body p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+.quest-info summary:focus-visible,
+.quest-filter-row select:focus-visible {
+  outline: 3px solid #eaaa50;
+  outline-offset: 2px;
+}
+.locate-fab {
+  position: absolute;
+  right: 22px;
+  bottom: 32px;
+  z-index: 500;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #167766;
+  box-shadow: 0 3px 14px #203d3730;
+}
+.locate-fab[aria-busy='true'] svg {
+  animation: locate-pulse 1s ease-in-out infinite;
+}
+@keyframes locate-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (max-width: 700px) {
+  .locate-fab {
+    right: 12px;
+    bottom: 90px;
+  }
+  .quest-dashboard {
+    padding: 6px 12px;
+  }
+  .quest-info {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .locate-fab[aria-busy='true'] svg {
+    animation: none;
+  }
+}
 
 /* Long messages use the screen width instead of wrapping into a narrow column. */
-#status{width:max-content;max-width:min(90vw,600px)}
+#status {
+  width: max-content;
+  max-width: min(90vw, 600px);
+}
 /* A gentle note when the current location may be far from the real place. */
-.location-warning{font-size:12px;line-height:1.6;color:var(--c-warn);margin:-6px 0 12px}
+.location-warning {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--c-warn);
+  margin: -6px 0 12px;
+}
 
 /* Choosing between the camera and the album: a bottom sheet on phones. */
-.photo-source-actions{display:flex;flex-direction:column;gap:10px}
-.photo-source-actions button{width:100%;min-height:52px;font-size:15px}
-.photo-source-actions .quiet{font-size:14px}
-@media(max-width:700px){
-  dialog.photo-source-sheet{margin:auto auto 0;width:100%;max-width:none;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.photo-source-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.photo-source-actions button {
+  width: 100%;
+  min-height: 52px;
+  font-size: 15px;
+}
+.photo-source-actions .quiet {
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  dialog.photo-source-sheet {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
 }
 /* Says where the saved place came from when a photo is picked from the album. */
-.location-note{font-size:12px;line-height:1.6;color:#167766;margin:-6px 0 12px}
+.location-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #167766;
+  margin: -6px 0 12px;
+}
 
 /* Keep neighbouring tap targets at least 8px apart so the intended one is pressed. */
-.friends-button{min-width:44px}
-@media(max-width:700px){
-  .header-actions{gap:8px}
-  .install-notice{gap:8px}
+.friends-button {
+  min-width: 44px;
+}
+@media (max-width: 700px) {
+  .header-actions {
+    gap: 8px;
+  }
+  .install-notice {
+    gap: 8px;
+  }
   /* Room under the photo button for the lifted map credits. */
-  .capture-bar{bottom:32px}
+  .capture-bar {
+    bottom: 32px;
+  }
 }
 /* Zoom buttons are a joined pair, so each needs a full 44px tap area. */
-.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:24px}
+.leaflet-bar a,
+.leaflet-touch .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 24px;
+}
 /* Lift the map credits off the drawer and the conquest summary; keep each link on one line. */
-.leaflet-control-attribution{margin-bottom:8px!important}
-.leaflet-control-attribution a{white-space:nowrap}
-.conquest-map .leaflet-control-attribution{line-height:2.2}
+.leaflet-control-attribution {
+  margin-bottom: 8px !important;
+}
+.leaflet-control-attribution a {
+  white-space: nowrap;
+}
+.conquest-map .leaflet-control-attribution {
+  line-height: 2.2;
+}
 /* Deleting a photo sits on its own row, away from the download button. */
-dialog .danger{display:block;margin-top:24px}
+dialog .danger {
+  display: block;
+  margin-top: 24px;
+}
 /* On short screens (phones held sideways) the zoom pair sits side by side to fit the low map. */
-@media(max-height:500px){
-  .leaflet-bar{display:flex}
-  .leaflet-bar a,.leaflet-touch .leaflet-bar a{border-bottom:0;border-right:1px solid var(--c-line)}
-  .leaflet-bar a:first-child,.leaflet-touch .leaflet-bar a:first-child{border-radius:4px 0 0 4px}
-  .leaflet-bar a:last-child,.leaflet-touch .leaflet-bar a:last-child{border-right:0;border-radius:0 4px 4px 0}
+@media (max-height: 500px) {
+  .leaflet-bar {
+    display: flex;
+  }
+  .leaflet-bar a,
+  .leaflet-touch .leaflet-bar a {
+    border-bottom: 0;
+    border-right: 1px solid var(--c-line);
+  }
+  .leaflet-bar a:first-child,
+  .leaflet-touch .leaflet-bar a:first-child {
+    border-radius: 4px 0 0 4px;
+  }
+  .leaflet-bar a:last-child,
+  .leaflet-touch .leaflet-bar a:last-child {
+    border-right: 0;
+    border-radius: 0 4px 4px 0;
+  }
 }
 
 /* Phones show icons (and a short word) instead of long button text; computers keep the text. */
-.btn-icon,.btn-short{display:none}
-@media(max-width:700px),(pointer:coarse){
-  .has-icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative}
-  .has-icon .btn-icon{display:block;flex-shrink:0}
-  .has-icon .btn-short{display:inline}
+.btn-icon,
+.btn-short {
+  display: none;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .has-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+  }
+  .has-icon .btn-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+  .has-icon .btn-short {
+    display: inline;
+  }
   /* The full text stays for screen readers and voice control but is not drawn. */
-  .has-icon .btn-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-  .icon-only{min-width:44px;min-height:44px;padding:0 10px}
-  .friends-button.icon-only{width:44px;height:44px;padding:0;color:#203d37}
-  .map-tools .icon-only{width:44px;height:44px;padding:0;background:#fff}
-  .capture-bar .primary.has-icon{gap:8px}
-  .photo-source-actions .has-icon,#save.has-icon{display:flex;width:100%}
-  dialog .quiet.has-icon{font-size:14px}
-  dialog .danger.has-icon{display:flex;font-size:14px}
-  .install-notice .quiet.has-icon{padding:8px 12px}
-  .settings-item .has-icon{justify-content:flex-start;gap:8px}
-  .friend-panel .has-icon{font-size:14px}
+  .has-icon .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .icon-only {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+  .friends-button.icon-only {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: #203d37;
+  }
+  .map-tools .icon-only {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: #fff;
+  }
+  .capture-bar .primary.has-icon {
+    gap: 8px;
+  }
+  .photo-source-actions .has-icon,
+  #save.has-icon {
+    display: flex;
+    width: 100%;
+  }
+  dialog .quiet.has-icon {
+    font-size: 14px;
+  }
+  dialog .danger.has-icon {
+    display: flex;
+    font-size: 14px;
+  }
+  .install-notice .quiet.has-icon {
+    padding: 8px 12px;
+  }
+  .settings-item .has-icon {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .friend-panel .has-icon {
+    font-size: 14px;
+  }
 }
 
 /* Text only for screen readers. */
-.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Save screen: a small still map instead of numbers. */
-.place-preview{height:160px;margin-top:14px;border-radius:12px;overflow:hidden;background:#e8ede4;position:relative;z-index:0}
-.place-preview img{max-height:none;border-radius:0;background:none;object-fit:fill}
-#location-label{display:flex;align-items:center;gap:6px;margin:8px 0 12px;font-size:13px;color:#203d37;position:relative}
-#location-label .btn-icon{display:block;flex-shrink:0;color:#167766}
+.place-preview {
+  height: 160px;
+  margin-top: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8ede4;
+  position: relative;
+  z-index: 0;
+}
+.place-preview img {
+  max-height: none;
+  border-radius: 0;
+  background: none;
+  object-fit: fill;
+}
+#location-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: #203d37;
+  position: relative;
+}
+#location-label .btn-icon {
+  display: block;
+  flex-shrink: 0;
+  color: #167766;
+}
 
 /* Choosing the place on the big map: the hint on top, the two buttons at the bottom where the thumb reaches
    (where "写真を追加" was), and a mark in the middle. The list is hidden until the place is decided. */
-.map-wrap{--pick-bar:44px;--pick-actions:72px;--pick-inset:env(safe-area-inset-bottom,0px)}
-.pick-hint{position:absolute;top:0;left:0;right:0;z-index:700;margin:0;padding:8px 14px;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 4px 16px #203d3720;font-size:13px;line-height:1.4;text-align:center;text-wrap:balance}
-.pick-actions{position:absolute;left:0;right:0;bottom:0;z-index:700;display:flex;justify-content:center;gap:12px;padding:12px 16px calc(12px + var(--pick-inset));background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px #203d3720}
-.pick-actions button{flex:1 1 0;min-width:max-content;max-width:180px;min-height:48px;padding:8px 14px;font-size:15px;white-space:nowrap}
-.pick-actions .primary{flex-grow:2;max-width:300px;font-weight:700;box-shadow:0 3px 10px #16776640}
-.map-wrap.is-picking .leaflet-top{top:var(--pick-bar)}
-.map-wrap.is-picking .map-tools{top:calc(var(--pick-bar) + 12px)}
-.map-wrap.is-picking .leaflet-bottom{bottom:calc(var(--pick-actions) + var(--pick-inset))}
-.map-wrap.is-picking .locate-fab{bottom:calc(var(--pick-actions) + var(--pick-inset) + 40px)}
-main.is-picking{grid-template-columns:1fr}
-main.is-picking .memories-panel,main.is-picking .memories-backdrop{display:none}
-.pick-target{position:absolute;left:50%;top:50%;z-index:650;transform:translate(-50%,calc(-100% + 3px));color:#167766;pointer-events:none;filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 3px 6px #203d3770)}
-.pick-target .btn-icon{display:block;fill:#ffffffd9}
-@media(max-width:700px){
-  main.is-picking{padding-bottom:0}
-  .map-wrap{--pick-bar:56px}
-  .pick-hint{font-size:12.5px}
+.map-wrap {
+  --pick-bar: 44px;
+  --pick-actions: 72px;
+  --pick-inset: env(safe-area-inset-bottom, 0px);
 }
-@media(max-height:500px){
-  .map-wrap{--pick-actions:62px}
-  .pick-actions{padding-top:9px;padding-bottom:calc(9px + var(--pick-inset))}
-  .pick-actions button{min-height:44px}
+.pick-hint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 700;
+  margin: 0;
+  padding: 8px 14px;
+  background: #fff;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 4px 16px #203d3720;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.pick-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 700;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px calc(12px + var(--pick-inset));
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 16px #203d3720;
+}
+.pick-actions button {
+  flex: 1 1 0;
+  min-width: max-content;
+  max-width: 180px;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.pick-actions .primary {
+  flex-grow: 2;
+  max-width: 300px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px #16776640;
+}
+.map-wrap.is-picking .leaflet-top {
+  top: var(--pick-bar);
+}
+.map-wrap.is-picking .map-tools {
+  top: calc(var(--pick-bar) + 12px);
+}
+.map-wrap.is-picking .leaflet-bottom {
+  bottom: calc(var(--pick-actions) + var(--pick-inset));
+}
+.map-wrap.is-picking .locate-fab {
+  bottom: calc(var(--pick-actions) + var(--pick-inset) + 40px);
+}
+main.is-picking {
+  grid-template-columns: 1fr;
+}
+main.is-picking .memories-panel,
+main.is-picking .memories-backdrop {
+  display: none;
+}
+.pick-target {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 650;
+  transform: translate(-50%, calc(-100% + 3px));
+  color: #167766;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #fff) drop-shadow(0 3px 6px #203d3770);
+}
+.pick-target .btn-icon {
+  display: block;
+  fill: #ffffffd9;
+}
+@media (max-width: 700px) {
+  main.is-picking {
+    padding-bottom: 0;
+  }
+  .map-wrap {
+    --pick-bar: 56px;
+  }
+  .pick-hint {
+    font-size: 12.5px;
+  }
+}
+@media (max-height: 500px) {
+  .map-wrap {
+    --pick-actions: 62px;
+  }
+  .pick-actions {
+    padding-top: 9px;
+    padding-bottom: calc(9px + var(--pick-inset));
+  }
+  .pick-actions button {
+    min-height: 44px;
+  }
 }
 /* Leave room for the small map so the save button stays near. */
-dialog img.save-photo{max-height:30dvh}
-/* Photo above the small map; on low screens they sit side by side. */
-.save-visuals{display:grid;gap:12px}
-.save-visuals .place-preview{margin-top:0}
-@media(max-height:700px){
-  .save-visuals.has-map{grid-template-columns:1fr 1fr}
-  .save-visuals.has-map img.save-photo,.save-visuals.has-map .place-preview{height:130px;max-height:none}
-  .save-visuals.has-map img.save-photo{object-fit:cover}
+dialog img.save-photo {
+  max-height: 30dvh;
 }
-.place-preview .leaflet-control-attribution{line-height:2.2}
-@media(max-height:700px){
-  .save-visuals.has-map .place-preview .photo-pin{transform:scale(.7);transform-origin:31px 90px}
+/* Photo above the small map; on low screens they sit side by side. */
+.save-visuals {
+  display: grid;
+  gap: 12px;
+}
+.save-visuals .place-preview {
+  margin-top: 0;
+}
+@media (max-height: 700px) {
+  .save-visuals.has-map {
+    grid-template-columns: 1fr 1fr;
+  }
+  .save-visuals.has-map img.save-photo,
+  .save-visuals.has-map .place-preview {
+    height: 130px;
+    max-height: none;
+  }
+  .save-visuals.has-map img.save-photo {
+    object-fit: cover;
+  }
+}
+.place-preview .leaflet-control-attribution {
+  line-height: 2.2;
+}
+@media (max-height: 700px) {
+  .save-visuals.has-map .place-preview .photo-pin {
+    transform: scale(0.7);
+    transform-origin: 31px 90px;
+  }
 }
 
 /* Map switch: two choices with words; the map that is showing is filled in green. */
-.map-switch{display:flex;padding:2px;border-radius:14px;background:var(--c-tint);flex-shrink:0}
-.map-switch button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#203d37;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:none}
-.map-switch button[aria-pressed=true]{background:#167766;color:#fff;box-shadow:0 2px 8px #135a4930}
-.map-switch button:disabled{cursor:default}
-@media(max-width:700px),(pointer:coarse){
-  .map-switch button{padding:0 9px;font-size:13px;gap:4px}
-  .map-switch .btn-icon{width:18px;height:18px}
+.map-switch {
+  display: flex;
+  padding: 2px;
+  border-radius: 14px;
+  background: var(--c-tint);
+  flex-shrink: 0;
+}
+.map-switch button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #203d37;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.map-switch button[aria-pressed='true'] {
+  background: #167766;
+  color: #fff;
+  box-shadow: 0 2px 8px #135a4930;
+}
+.map-switch button:disabled {
+  cursor: default;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .map-switch button {
+    padding: 0 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .map-switch .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 /* Phones (and low screens): a lower header without the subtitle leaves more room for the map. */
-@media(max-width:700px),(max-height:500px){
-  header{height:56px;padding:0 12px;gap:8px}
-  .brand{gap:8px;font-size:17px}
-  .brand small{display:none}
-  .logo{width:32px;height:32px;border-radius:10px}
-  .memories-backdrop{inset:56px 0 0}
-  #status{top:62px}
+@media (max-width: 700px), (max-height: 500px) {
+  header {
+    height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 17px;
+  }
+  .brand small {
+    display: none;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .memories-backdrop {
+    inset: 56px 0 0;
+  }
+  #status {
+    top: 62px;
+  }
 }
 /* Narrow phones: the logo stands for the app name (still read out), so both maps keep their words. */
-@media(max-width:420px){
-  .brand>span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (max-width: 420px) {
+  .brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* Asking before a photo is deleted: the same look as the rest of the app, with "やめる" easy to press. */
-dialog.confirm-dialog{max-width:380px}
-.confirm-text{font-size:14px;line-height:1.7;margin:0 0 20px}
-.confirm-actions{display:flex;gap:12px}
-.confirm-actions button{flex:1;min-height:48px;font-size:15px;font-weight:650}
-.danger-fill{background:var(--c-danger);color:#fff;border:0}
+dialog.confirm-dialog {
+  max-width: 380px;
+}
+.confirm-text {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+}
+.confirm-actions button {
+  flex: 1;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.danger-fill {
+  background: var(--c-danger);
+  color: #fff;
+  border: 0;
+}
 /* Small phones: the conquest map is low, so its zoom pair also sits side by side, clear of the map credits. */
-@media(max-height:600px){
-  .conquest-map .leaflet-bar{display:flex}
-  .conquest-map .leaflet-bar a{border-bottom:0;border-right:1px solid var(--c-line)}
-  .conquest-map .leaflet-bar a:first-child{border-radius:4px 0 0 4px}
-  .conquest-map .leaflet-bar a:last-child{border-right:0;border-radius:0 4px 4px 0}
+@media (max-height: 600px) {
+  .conquest-map .leaflet-bar {
+    display: flex;
+  }
+  .conquest-map .leaflet-bar a {
+    border-bottom: 0;
+    border-right: 1px solid var(--c-line);
+  }
+  .conquest-map .leaflet-bar a:first-child {
+    border-radius: 4px 0 0 4px;
+  }
+  .conquest-map .leaflet-bar a:last-child {
+    border-right: 0;
+    border-radius: 0 4px 4px 0;
+  }
 }
 /* First visit: say what the map is for and where to start, instead of an empty map. */
-.map-empty{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:500;width:min(320px,calc(100% - 32px));padding:16px 18px;background:#fffffff2;border-radius:16px;box-shadow:0 4px 20px #203d3722;text-align:center;pointer-events:none}
-.map-empty .btn-icon{display:block;margin:0 auto 6px;color:#167766}
-.map-empty h2{margin:0;font-size:16px;line-height:1.5}
-.map-empty p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--c-muted)}
+.map-empty {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  z-index: 500;
+  width: min(320px, calc(100% - 32px));
+  padding: 16px 18px;
+  background: #fffffff2;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #203d3722;
+  text-align: center;
+  pointer-events: none;
+}
+.map-empty .btn-icon {
+  display: block;
+  margin: 0 auto 6px;
+  color: #167766;
+}
+.map-empty h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.map-empty p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
 /* Low screens: no icon, so the card stays clear of the zoom, current-place and add buttons. */
-@media(max-height:600px){.map-empty{padding:12px 14px}.map-empty .btn-icon{display:none}.map-empty p{margin-top:4px}}
-@media(max-height:500px){.map-empty{top:12px;transform:translateX(-50%);width:min(290px,calc(100% - 140px))}}
+@media (max-height: 600px) {
+  .map-empty {
+    padding: 12px 14px;
+  }
+  .map-empty .btn-icon {
+    display: none;
+  }
+  .map-empty p {
+    margin-top: 4px;
+  }
+}
+@media (max-height: 500px) {
+  .map-empty {
+    top: 12px;
+    transform: translateX(-50%);
+    width: min(290px, calc(100% - 140px));
+  }
+}
 /* The colour key sits on the map itself, so the controls above take one line less. */
-.conquest-map-wrap .quest-legend{position:absolute;top:10px;right:10px;z-index:800;margin:0;padding:5px 9px;background:#fffffff0;border-radius:10px;box-shadow:0 2px 8px #203d3720;pointer-events:none}
+.conquest-map-wrap .quest-legend {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 800;
+  margin: 0;
+  padding: 5px 9px;
+  background: #fffffff0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #203d3720;
+  pointer-events: none;
+}
 /* The city card stays above the zoom buttons and the map credits, so its words can always be read. */
-.conquest-city{z-index:1100;max-height:calc(100% - 20px);overflow:auto}
-@media(max-width:700px){.conquest-city{bottom:44px}}
+.conquest-city {
+  z-index: 1100;
+  max-height: calc(100% - 20px);
+  overflow: auto;
+}
+@media (max-width: 700px) {
+  .conquest-city {
+    bottom: 44px;
+  }
+}
 /* Low screens (phones held sideways, small phones): the conquest controls fit on one line and the city card is short,
    so the map keeps as much height as it can. */
-@media(max-height:600px){
-  .quest-dashboard{position:relative;display:flex;align-items:center;gap:8px;padding:6px 12px 9px}
-  .quest-progress-row{flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:8px}
-  .quest-progress-row h2{white-space:nowrap}
-  .quest-progress-row strong{font-size:18px}
-  .quest-progress-row progress{position:absolute;left:0;right:0;bottom:0;width:100%;height:3px}
-  .quest-filter-row{margin-top:0;flex:0 1 auto;flex-wrap:nowrap;min-width:0}
-  .quest-filter-row select{min-width:96px;max-width:170px}
-  .conquest-map-wrap .quest-legend{top:8px;right:8px}
-  .conquest-city{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;left:8px;bottom:8px;width:420px;max-width:calc(100% - 16px);max-height:calc(100% - 16px);padding:10px 48px 10px 14px;border-radius:14px}
-  .conquest-city h3{margin:0;font-size:18px}
-  .conquest-city small{font-size:12px}
-  .conquest-city strong{flex-basis:100%;margin-top:2px;font-size:13px}
-  .conquest-city p{flex-basis:100%;margin:2px 0 0;font-size:12px;line-height:1.5}
-  .install-lead{display:none}
+@media (max-height: 600px) {
+  .quest-dashboard {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 9px;
+  }
+  .quest-progress-row {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .quest-progress-row h2 {
+    white-space: nowrap;
+  }
+  .quest-progress-row strong {
+    font-size: 18px;
+  }
+  .quest-progress-row progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+  }
+  .quest-filter-row {
+    margin-top: 0;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .quest-filter-row select {
+    min-width: 96px;
+    max-width: 170px;
+  }
+  .conquest-map-wrap .quest-legend {
+    top: 8px;
+    right: 8px;
+  }
+  .conquest-city {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    left: 8px;
+    bottom: 8px;
+    width: 420px;
+    max-width: calc(100% - 16px);
+    max-height: calc(100% - 16px);
+    padding: 10px 48px 10px 14px;
+    border-radius: 14px;
+  }
+  .conquest-city h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .conquest-city small {
+    font-size: 12px;
+  }
+  .conquest-city strong {
+    flex-basis: 100%;
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  .conquest-city p {
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .install-lead {
+    display: none;
+  }
 }
-@media(max-height:500px){.install-notice{padding-top:6px;padding-bottom:6px}}
-@media(max-height:600px) and (max-width:700px){.conquest-city{bottom:44px}}
+@media (max-height: 500px) {
+  .install-notice {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+@media (max-height: 600px) and (max-width: 700px) {
+  .conquest-city {
+    bottom: 44px;
+  }
+}
 /* Narrow and low: the title is read out but not drawn, so the numbers, the prefecture and the button fit. */
-@media(max-height:600px) and (max-width:420px){
-  .quest-progress-row h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-  .quest-progress-row strong{margin-right:auto}
+@media (max-height: 600px) and (max-width: 420px) {
+  .quest-progress-row h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .quest-progress-row strong {
+    margin-right: auto;
+  }
 }
 
 /* Several photos close together share one pin: a stack of cards with the number on top. */
-.photo-pin-wrap{position:relative;width:100%;height:100%}
-.photo-pin-wrap.is-group .photo-pin{box-shadow:5px -5px 0 -1px #fff,5px -5px 0 0 #b9cbc1,0 3px 12px #233c3650}
-.photo-pin-count{position:absolute;top:-12px;right:-14px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:#167766;color:#fff;border:2px solid #fff;font-size:13px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 2px 6px #233c3640;box-sizing:border-box}
+.photo-pin-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.photo-pin-wrap.is-group .photo-pin {
+  box-shadow:
+    5px -5px 0 -1px #fff,
+    5px -5px 0 0 #b9cbc1,
+    0 3px 12px #233c3650;
+}
+.photo-pin-count {
+  position: absolute;
+  top: -12px;
+  right: -14px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  background: #167766;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: 0 2px 6px #233c3640;
+  box-sizing: border-box;
+}
 /* The list of photos taken at one spot. */
-.place-photo-list .memory{width:100%;min-width:0;margin:0 0 8px;background:var(--c-bg)}
-dialog .place-photo-list .memory img{width:58px;height:58px;max-height:none;flex-shrink:0;object-fit:cover;border-radius:10px}
+.place-photo-list .memory {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 8px;
+  background: var(--c-bg);
+}
+dialog .place-photo-list .memory img {
+  width: 58px;
+  height: 58px;
+  max-height: none;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
 /* Phones held sideways: the greeting gives its room to the list of memories, so the list can be seen. */
-@media(min-width:701px) and (max-height:600px){
-  aside{padding-top:12px}
-  .intro,.privacy{display:none}
+@media (min-width: 701px) and (max-height: 600px) {
+  aside {
+    padding-top: 12px;
+  }
+  .intro,
+  .privacy {
+    display: none;
+  }
 }
 
 /* Phones held sideways (low screens): the add button is smaller and the line under it is hidden, so the map shows more. */
-@media(max-height:500px){
-  .capture-bar{bottom:34px}
-  .capture-bar>span{display:none}
-  .capture-bar .primary{min-height:44px;padding:0 20px;border-radius:22px;font-size:14px;box-shadow:0 3px 12px #135a4930}
+@media (max-height: 500px) {
+  .capture-bar {
+    bottom: 34px;
+  }
+  .capture-bar > span {
+    display: none;
+  }
+  .capture-bar .primary {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 22px;
+    font-size: 14px;
+    box-shadow: 0 3px 12px #135a4930;
+  }
 }
 
 /* Conquest map with no photos yet: how it starts, low on the map so Japan stays in view. Taps pass through to the map. */
-.conquest-empty{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:800;width:min(340px,calc(100% - 32px));padding:12px 16px;background:#fffffff2;border-radius:16px;box-shadow:0 4px 20px #203d3722;text-align:center;pointer-events:none}
-.conquest-empty h3{margin:0;font-size:15px;line-height:1.5}
-.conquest-empty p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--c-muted)}
-@media(max-height:600px){.conquest-empty{bottom:34px;padding:8px 12px}.conquest-empty p{font-size:12px}}
+.conquest-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 800;
+  width: min(340px, calc(100% - 32px));
+  padding: 12px 16px;
+  background: #fffffff2;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #203d3722;
+  text-align: center;
+  pointer-events: none;
+}
+.conquest-empty h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.conquest-empty p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+@media (max-height: 600px) {
+  .conquest-empty {
+    bottom: 34px;
+    padding: 8px 12px;
+  }
+  .conquest-empty p {
+    font-size: 12px;
+  }
+}
 /* Narrow phones: the map credits take two lines, so the card sits above them. */
-@media(max-width:420px){.conquest-empty{bottom:64px}}
+@media (max-width: 420px) {
+  .conquest-empty {
+    bottom: 64px;
+  }
+}
 
 /* Empty conquest map: a button that goes to the photo map, where photos are added. Only the button takes taps. */
-.conquest-empty{display:grid;justify-items:center;row-gap:4px}
-.conquest-empty p{margin:0}
-.conquest-empty button{pointer-events:auto;margin-top:6px;min-height:44px;padding:0 18px;border-radius:22px;font-size:14px;box-shadow:0 3px 10px #16776633}
+.conquest-empty {
+  display: grid;
+  justify-items: center;
+  row-gap: 4px;
+}
+.conquest-empty p {
+  margin: 0;
+}
+.conquest-empty button {
+  pointer-events: auto;
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  font-size: 14px;
+  box-shadow: 0 3px 10px #16776633;
+}
 /* Low screens: words on the left, the button on the right, so the card stays one row high. */
-@media(max-height:600px){
-  .conquest-empty{grid-template-columns:1fr auto;column-gap:14px;row-gap:0;align-items:center;justify-items:start;text-align:left;width:min(440px,calc(100% - 32px));padding:8px 8px 8px 14px}
-  .conquest-empty h3,.conquest-empty p{grid-column:1}
-  .conquest-empty button{grid-column:2;grid-row:1/span 2;margin:0}
+@media (max-height: 600px) {
+  .conquest-empty {
+    grid-template-columns: 1fr auto;
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    width: min(440px, calc(100% - 32px));
+    padding: 8px 8px 8px 14px;
+  }
+  .conquest-empty h3,
+  .conquest-empty p {
+    grid-column: 1;
+  }
+  .conquest-empty button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
 }
 
 /* Settings: the last backup is a third line inside the save button. Green when up to date, amber when photos were added since. */
-.settings-item .settings-last{margin-top:2px;padding-top:8px;border-top:1px solid var(--c-divider);font-size:12px;line-height:1.5;color:#167766}
-.settings-item .settings-last.is-due{color:var(--c-warn)}
+.settings-item .settings-last {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--c-divider);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #167766;
+}
+.settings-item .settings-last.is-due {
+  color: var(--c-warn);
+}
 /* Phones held sideways: a wider, tighter dialog so each line fits on one row and nothing has to scroll. */
-@media(max-height:500px){
-  dialog.settings-dialog{max-width:600px;padding:16px 20px}
-  .settings-dialog .dialog-head{margin-bottom:6px}
-  .settings-dialog .settings-item{margin-top:10px;padding:12px 16px}
-  .settings-dialog .settings-note{margin:10px 0 0}
+@media (max-height: 500px) {
+  dialog.settings-dialog {
+    max-width: 600px;
+    padding: 16px 20px;
+  }
+  .settings-dialog .dialog-head {
+    margin-bottom: 6px;
+  }
+  .settings-dialog .settings-item {
+    margin-top: 10px;
+    padding: 12px 16px;
+  }
+  .settings-dialog .settings-note {
+    margin: 10px 0 0;
+  }
 }
 
 /* Phones held sideways: the "add to home screen" notice is one thin row (about the height of its buttons),
    lined up with the header, so the map gets the height back. */
-@media(max-height:500px){
+@media (max-height: 500px) {
   /* 2px above and below keeps 8px between these buttons and the ones in the header and under the strip. */
-  .install-notice{padding:2px 12px;gap:8px}
-  .install-message{padding:6px 0}
-  .install-message strong{display:block;font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .install-message p{margin-top:2px}
+  .install-notice {
+    padding: 2px 12px;
+    gap: 8px;
+  }
+  .install-message {
+    padding: 6px 0;
+  }
+  .install-message strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .install-message p {
+    margin-top: 2px;
+  }
   /* Without a box the button does not touch the header line; green words show it can be pressed. */
-  .install-notice .quiet.has-icon{min-height:44px;padding:0 12px;font-size:13px;font-weight:650;color:#167766;background:transparent;border:0}
-  .install-dismiss{height:44px;min-height:44px}
+  .install-notice .quiet.has-icon {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 650;
+    color: #167766;
+    background: transparent;
+    border: 0;
+  }
+  .install-dismiss {
+    height: 44px;
+    min-height: 44px;
+  }
 }
 /* A phrase that should not be split across two lines (Japanese has no spaces to break at). */
-.phrase{display:inline-block}
-.settings-item .phrase{font-weight:inherit}
+.phrase {
+  display: inline-block;
+}
+.settings-item .phrase {
+  font-weight: inherit;
+}
 
 /* Lining things up: the header, the notice and the list start at the same left edge (12px on phones and low screens,
    24px on computers), and every button on the photo map sits 12px from the map's edge. */
-@media(min-width:701px){header{padding:0 24px}}
-@media(max-width:700px),(max-height:500px){header{padding:0 12px}}
-@media(min-width:701px) and (max-height:500px){aside{padding-left:12px;padding-right:12px}}
-.map-tools{top:12px;right:12px}
-#map .leaflet-top .leaflet-control{margin-top:12px}
-#map .leaflet-left .leaflet-control{margin-left:12px}
-#map .leaflet-control-zoom{margin-top:12px!important}
-@media(min-width:701px){.locate-fab{right:12px}}
+@media (min-width: 701px) {
+  header {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 700px), (max-height: 500px) {
+  header {
+    padding: 0 12px;
+  }
+}
+@media (min-width: 701px) and (max-height: 500px) {
+  aside {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+.map-tools {
+  top: 12px;
+  right: 12px;
+}
+#map .leaflet-top .leaflet-control {
+  margin-top: 12px;
+}
+#map .leaflet-left .leaflet-control {
+  margin-left: 12px;
+}
+#map .leaflet-control-zoom {
+  margin-top: 12px !important;
+}
+@media (min-width: 701px) {
+  .locate-fab {
+    right: 12px;
+  }
+}
 
 /* Low screens: the save screen and a photo's screen put the pictures on the left and the words and buttons on the right,
    so the save button and the delete button can be seen without scrolling. */
-@media(max-height:500px){
-  dialog.save-dialog,dialog.detail-dialog{max-width:640px;padding:16px 20px}
-  .save-dialog .dialog-head,.detail-dialog .dialog-head{margin-bottom:6px}
-  .save-dialog form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start}
-  .save-dialog form>*{grid-column:2}
-  .save-dialog form>.save-visuals{grid-column:1;grid-row:1/span 8}
-  .save-dialog .save-visuals.has-map{grid-template-columns:1fr;gap:8px}
-  .save-dialog .save-visuals.has-map img.save-photo,.save-dialog .save-visuals.has-map .place-preview{height:calc((90dvh - 90px) / 2)}
-  .save-dialog .save-visuals img.save-photo{max-height:calc(90dvh - 82px)}
-  .save-dialog #location-label{margin-top:0}
-  .save-dialog label{margin-top:12px}
-  .save-dialog #save{margin-top:12px}
-  dialog.detail-dialog{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto auto auto 1fr;column-gap:16px;align-items:start}
-  .detail-dialog>*{grid-column:2}
-  .detail-dialog>.dialog-head{grid-column:1/-1}
-  .detail-dialog>img{grid-column:1;grid-row:2/-1;max-height:calc(90dvh - 82px)}
-  .detail-dialog>button{justify-self:start}
-  .detail-dialog #detail-date{margin:0 0 8px}
-  .detail-dialog .danger{margin-top:16px}
+@media (max-height: 500px) {
+  dialog.save-dialog,
+  dialog.detail-dialog {
+    max-width: 640px;
+    padding: 16px 20px;
+  }
+  .save-dialog .dialog-head,
+  .detail-dialog .dialog-head {
+    margin-bottom: 6px;
+  }
+  .save-dialog form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+  .save-dialog form > * {
+    grid-column: 2;
+  }
+  .save-dialog form > .save-visuals {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+  }
+  .save-dialog .save-visuals.has-map {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .save-dialog .save-visuals.has-map img.save-photo,
+  .save-dialog .save-visuals.has-map .place-preview {
+    height: calc((90dvh - 90px) / 2);
+  }
+  .save-dialog .save-visuals img.save-photo {
+    max-height: calc(90dvh - 82px);
+  }
+  .save-dialog #location-label {
+    margin-top: 0;
+  }
+  .save-dialog label {
+    margin-top: 12px;
+  }
+  .save-dialog #save {
+    margin-top: 12px;
+  }
+  dialog.detail-dialog {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .detail-dialog > * {
+    grid-column: 2;
+  }
+  .detail-dialog > .dialog-head {
+    grid-column: 1/-1;
+  }
+  .detail-dialog > img {
+    grid-column: 1;
+    grid-row: 2/-1;
+    max-height: calc(90dvh - 82px);
+  }
+  .detail-dialog > button {
+    justify-self: start;
+  }
+  .detail-dialog #detail-date {
+    margin: 0 0 8px;
+  }
+  .detail-dialog .danger {
+    margin-top: 16px;
+  }
 }
 /* Computers with a shorter window: a little less photo, so the save button keeps its space at the bottom. */
-@media(min-height:701px) and (max-height:860px){dialog img.save-photo{max-height:26dvh}}
+@media (min-height: 701px) and (max-height: 860px) {
+  dialog img.save-photo {
+    max-height: 26dvh;
+  }
+}
 
 /* Conquest map: the same edges as the photo map. The controls row and the bar at the bottom start where the logo does
    (12px on phones and low screens, 24px on computers); the zoom pair, the colour key and the city card sit 12px inside the map. */
-@media(min-width:701px){.quest-dashboard,.quest-info{padding-left:24px;padding-right:24px}}
-@media(max-width:700px),(max-height:500px){.quest-dashboard,.quest-info{padding-left:12px;padding-right:12px}}
-.conquest-map .leaflet-top .leaflet-control{margin-top:12px}
-.conquest-map .leaflet-left .leaflet-control{margin-left:12px}
-.conquest-map .leaflet-control-zoom{margin-top:12px!important}
-.conquest-map-wrap .quest-legend{top:12px;right:12px}
-.conquest-city{left:12px;bottom:12px;max-width:calc(100% - 24px)}
-@media(max-width:700px){.conquest-city{bottom:44px}}
+@media (min-width: 701px) {
+  .quest-dashboard,
+  .quest-info {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .quest-dashboard,
+  .quest-info {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+.conquest-map .leaflet-top .leaflet-control {
+  margin-top: 12px;
+}
+.conquest-map .leaflet-left .leaflet-control {
+  margin-left: 12px;
+}
+.conquest-map .leaflet-control-zoom {
+  margin-top: 12px !important;
+}
+.conquest-map-wrap .quest-legend {
+  top: 12px;
+  right: 12px;
+}
+.conquest-city {
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+}
+@media (max-width: 700px) {
+  .conquest-city {
+    bottom: 44px;
+  }
+}
 
 /* Text sizes by role, so the screens read the same: 11px small decorations, 12px notes and dates, 13px descriptions,
    14px list items and buttons, 16px section titles and the big buttons at the bottom, 19px screen titles.
    Big numbers, the app name, map credits and the words on pins keep their own sizes. */
-.install-message p{font-size:12px}
-@media(max-width:700px){.install-message strong{font-size:13px}}
-.capture-bar>span{font-size:12px}
-.pick-hint{font-size:13px}
-.photo-source-actions button,.pick-actions button,.confirm-actions button{font-size:16px}
-.section-title h2,.quest-progress-row h2,.conquest-empty h3{font-size:16px}
-.memory span,.memories-panel .memory span{font-size:14px}
-.memory small,.memories-panel .memory small{font-size:12px}
-.empty,.memories-panel .empty{font-size:13px}
-.conquest-city h3{font-size:19px}
-.conquest-city small{font-size:12px}
-@media(max-height:600px){.conquest-city h3{font-size:16px}}
+.install-message p {
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .install-message strong {
+    font-size: 13px;
+  }
+}
+.capture-bar > span {
+  font-size: 12px;
+}
+.pick-hint {
+  font-size: 13px;
+}
+.photo-source-actions button,
+.pick-actions button,
+.confirm-actions button {
+  font-size: 16px;
+}
+.section-title h2,
+.quest-progress-row h2,
+.conquest-empty h3 {
+  font-size: 16px;
+}
+.memory span,
+.memories-panel .memory span {
+  font-size: 14px;
+}
+.memory small,
+.memories-panel .memory small {
+  font-size: 12px;
+}
+.empty,
+.memories-panel .empty {
+  font-size: 13px;
+}
+.conquest-city h3 {
+  font-size: 19px;
+}
+.conquest-city small {
+  font-size: 12px;
+}
+@media (max-height: 600px) {
+  .conquest-city h3 {
+    font-size: 16px;
+  }
+}
 
 /* Friends on low screens (phones held sideways): a wider screen in two columns, read top to bottom then on the right,
    so it scrolls far less. Each part stays in one piece; the result message spans both columns. */
-@media(max-height:500px) and (min-width:600px){
-  dialog.friend-dialog{max-width:820px;padding:16px 20px}
-  .friend-dialog .dialog-head{margin-bottom:6px}
-  .friend-panel.is-full{column-count:2;column-gap:24px}
-  .friend-panel.is-full>*{break-inside:avoid}
-  .friend-panel.is-full>form{margin:0 0 12px;padding-top:4px}
-  .friend-panel.is-full>.friend-message{column-span:all}
+@media (max-height: 500px) and (min-width: 600px) {
+  dialog.friend-dialog {
+    max-width: 820px;
+    padding: 16px 20px;
+  }
+  .friend-dialog .dialog-head {
+    margin-bottom: 6px;
+  }
+  .friend-panel.is-full {
+    column-count: 2;
+    column-gap: 24px;
+  }
+  .friend-panel.is-full > * {
+    break-inside: avoid;
+  }
+  .friend-panel.is-full > form {
+    margin: 0 0 12px;
+    padding-top: 4px;
+  }
+  .friend-panel.is-full > .friend-message {
+    column-span: all;
+  }
   /* Lines go under each part instead of over it, so both columns start at the same height without a line on top. */
-  .friend-panel.is-full .friend-section{border-top:0;padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--c-line)}
-  .friend-panel.is-full .friend-incoming{padding:14px 14px 4px;border-bottom:0}
-  .friend-panel.is-full .friend-account{border-bottom:0;margin:0}
+  .friend-panel.is-full .friend-section {
+    border-top: 0;
+    padding: 4px 0 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .friend-panel.is-full .friend-incoming {
+    padding: 14px 14px 4px;
+    border-bottom: 0;
+  }
+  .friend-panel.is-full .friend-account {
+    border-bottom: 0;
+    margin: 0;
+  }
 }
 
 /* Corners, shadows and the height of the finishing buttons, by role, so every screen is drawn the same way.
    Corners: 10px small parts (inputs, chips, thumbnails), 12px buttons, 16px cards, 22px dialogs and sheets, round pills.
    Shadows: map controls, floating cards, sheets from below, dialogs, and green buttons (small; the big one only on the map). */
-:root{
-  --r-small:10px;--r-button:12px;--r-card:16px;--r-sheet:22px;--r-pill:999px;
-  --shadow-control:0 2px 10px #203d3726;
-  --shadow-card:0 4px 20px #203d3722;
-  --shadow-sheet:0 -4px 24px #203d3720;
-  --shadow-primary:0 3px 10px #135a4933;
-  --shadow-primary-big:0 6px 20px #135a4930;
-  --h-action:48px;
+:root {
+  --r-small: 10px;
+  --r-button: 12px;
+  --r-card: 16px;
+  --r-sheet: 22px;
+  --r-pill: 999px;
+  --shadow-control: 0 2px 10px #203d3726;
+  --shadow-card: 0 4px 20px #203d3722;
+  --shadow-sheet: 0 -4px 24px #203d3720;
+  --shadow-primary: 0 3px 10px #135a4933;
+  --shadow-primary-big: 0 6px 20px #135a4930;
+  --h-action: 48px;
 }
-button{border-radius:var(--r-button)}
-.primary{box-shadow:var(--shadow-primary)}
-.memory,.settings-item,.place-preview{border-radius:var(--r-button)}
-.conquest-city,.map-empty,.conquest-empty,.friend-incoming,.friend-message,#status{border-radius:var(--r-card)}
-.conquest-city,.map-empty,.conquest-empty,.friend-message,#status,.pick-hint{box-shadow:var(--shadow-card)}
-.pick-hint{border-radius:0 0 var(--r-card) var(--r-card)}
-.pick-actions{border-radius:var(--r-card) var(--r-card) 0 0;box-shadow:var(--shadow-sheet)}
-@media(max-width:700px){aside.memories-panel{box-shadow:var(--shadow-sheet)}}
-.map-switch{border-radius:calc(var(--r-button) + 2px)}
-.map-switch button{border-radius:var(--r-button)}
-.map-switch button[aria-pressed=true]{box-shadow:var(--shadow-primary)}
+button {
+  border-radius: var(--r-button);
+}
+.primary {
+  box-shadow: var(--shadow-primary);
+}
+.memory,
+.settings-item,
+.place-preview {
+  border-radius: var(--r-button);
+}
+.conquest-city,
+.map-empty,
+.conquest-empty,
+.friend-incoming,
+.friend-message,
+#status {
+  border-radius: var(--r-card);
+}
+.conquest-city,
+.map-empty,
+.conquest-empty,
+.friend-message,
+#status,
+.pick-hint {
+  box-shadow: var(--shadow-card);
+}
+.pick-hint {
+  border-radius: 0 0 var(--r-card) var(--r-card);
+}
+.pick-actions {
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  box-shadow: var(--shadow-sheet);
+}
+@media (max-width: 700px) {
+  aside.memories-panel {
+    box-shadow: var(--shadow-sheet);
+  }
+}
+.map-switch {
+  border-radius: calc(var(--r-button) + 2px);
+}
+.map-switch button {
+  border-radius: var(--r-button);
+}
+.map-switch button[aria-pressed='true'] {
+  box-shadow: var(--shadow-primary);
+}
 /* Round pills: the big add button, counts and small labels. */
-.capture-bar .primary,.conquest-empty button,.capture-bar>span,.section-title span,.sheet-count,.sheet-handle{border-radius:var(--r-pill)}
-.capture-bar .primary{box-shadow:var(--shadow-primary-big)}
-.pick-actions .primary,.conquest-empty button{box-shadow:var(--shadow-primary)}
-@media(max-height:500px){.capture-bar .primary{box-shadow:var(--shadow-primary)}}
+.capture-bar .primary,
+.conquest-empty button,
+.capture-bar > span,
+.section-title span,
+.sheet-count,
+.sheet-handle {
+  border-radius: var(--r-pill);
+}
+.capture-bar .primary {
+  box-shadow: var(--shadow-primary-big);
+}
+.pick-actions .primary,
+.conquest-empty button {
+  box-shadow: var(--shadow-primary);
+}
+@media (max-height: 500px) {
+  .capture-bar .primary {
+    box-shadow: var(--shadow-primary);
+  }
+}
 /* Things that float on the map share one shadow and the button corner. */
-.map-tools button,.locate-fab,.conquest-map-wrap .quest-legend{box-shadow:var(--shadow-control)}
-.conquest-map-wrap .quest-legend{border-radius:var(--r-small)}
-.leaflet-bar,.leaflet-touch .leaflet-bar{border:0;border-radius:var(--r-button);box-shadow:var(--shadow-control)}
-.leaflet-bar a:first-child,.leaflet-touch .leaflet-bar a:first-child{border-radius:var(--r-button) var(--r-button) 0 0}
-.leaflet-bar a:last-child,.leaflet-touch .leaflet-bar a:last-child{border-radius:0 0 var(--r-button) var(--r-button)}
-@media(max-height:500px){
-  .leaflet-bar a:first-child,.leaflet-touch .leaflet-bar a:first-child{border-radius:var(--r-button) 0 0 var(--r-button)}
-  .leaflet-bar a:last-child,.leaflet-touch .leaflet-bar a:last-child{border-radius:0 var(--r-button) var(--r-button) 0}
+.map-tools button,
+.locate-fab,
+.conquest-map-wrap .quest-legend {
+  box-shadow: var(--shadow-control);
 }
-@media(max-height:600px){
-  .conquest-map .leaflet-bar a:first-child{border-radius:var(--r-button) 0 0 var(--r-button)}
-  .conquest-map .leaflet-bar a:last-child{border-radius:0 var(--r-button) var(--r-button) 0}
+.conquest-map-wrap .quest-legend {
+  border-radius: var(--r-small);
 }
-input,select,.friend-code,.friend-row>.friend-thumb,.memory img,dialog .place-photo-list .memory img{border-radius:var(--r-small)}
-dialog{border-radius:var(--r-sheet)}
-@media(max-width:700px){dialog.photo-source-sheet{border-radius:var(--r-sheet) var(--r-sheet) 0 0}}
+.leaflet-bar,
+.leaflet-touch .leaflet-bar {
+  border: 0;
+  border-radius: var(--r-button);
+  box-shadow: var(--shadow-control);
+}
+.leaflet-bar a:first-child,
+.leaflet-touch .leaflet-bar a:first-child {
+  border-radius: var(--r-button) var(--r-button) 0 0;
+}
+.leaflet-bar a:last-child,
+.leaflet-touch .leaflet-bar a:last-child {
+  border-radius: 0 0 var(--r-button) var(--r-button);
+}
+@media (max-height: 500px) {
+  .leaflet-bar a:first-child,
+  .leaflet-touch .leaflet-bar a:first-child {
+    border-radius: var(--r-button) 0 0 var(--r-button);
+  }
+  .leaflet-bar a:last-child,
+  .leaflet-touch .leaflet-bar a:last-child {
+    border-radius: 0 var(--r-button) var(--r-button) 0;
+  }
+}
+@media (max-height: 600px) {
+  .conquest-map .leaflet-bar a:first-child {
+    border-radius: var(--r-button) 0 0 var(--r-button);
+  }
+  .conquest-map .leaflet-bar a:last-child {
+    border-radius: 0 var(--r-button) var(--r-button) 0;
+  }
+}
+input,
+select,
+.friend-code,
+.friend-row > .friend-thumb,
+.memory img,
+dialog .place-photo-list .memory img {
+  border-radius: var(--r-small);
+}
+dialog {
+  border-radius: var(--r-sheet);
+}
+@media (max-width: 700px) {
+  dialog.photo-source-sheet {
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  }
+}
 /* The button that finishes a screen (save, decide, delete, choose camera or album) is always 48px high. */
-.confirm-actions button,.pick-actions button,.photo-source-actions button,#save{min-height:var(--h-action);height:var(--h-action)}
+.confirm-actions button,
+.pick-actions button,
+.photo-source-actions button,
+#save {
+  min-height: var(--h-action);
+  height: var(--h-action);
+}
 /* Low screens: the bar keeps its 62px height; the 48px buttons take the room from its inner space. */
-@media(max-height:500px){.pick-actions button{min-height:var(--h-action)}.pick-actions{padding-top:7px;padding-bottom:calc(7px + var(--pick-inset))}}
+@media (max-height: 500px) {
+  .pick-actions button {
+    min-height: var(--h-action);
+  }
+  .pick-actions {
+    padding-top: 7px;
+    padding-bottom: calc(7px + var(--pick-inset));
+  }
+}
 /* Other buttons in a screen are 44px, also with an icon in front. */
-dialog .quiet.has-icon,dialog .danger.has-icon{min-height:44px;padding-top:8px;padding-bottom:8px}
+dialog .quiet.has-icon,
+dialog .danger.has-icon {
+  min-height: 44px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
 
 /* Conquest map on a low, mid-width phone (held sideways): the city card starts to the right of the zoom pair and just above
    the one-line map credits, so it never covers the zoom buttons. */
-@media(min-width:421px) and (max-width:700px) and (max-height:600px){
-  .conquest-city{left:112px;bottom:36px;max-width:calc(100% - 124px)}
+@media (min-width: 421px) and (max-width: 700px) and (max-height: 600px) {
+  .conquest-city {
+    left: 112px;
+    bottom: 36px;
+    max-width: calc(100% - 124px);
+  }
 }
 /* Very narrow phones: the map credits take two lines, so the city card sits higher to stay clear of them. */
-@media(max-width:380px){.conquest-city{bottom:56px}}
+@media (max-width: 380px) {
+  .conquest-city {
+    bottom: 56px;
+  }
+}
 
 /* Colours by role. Every text colour is at least 4.5 times brighter or darker than what is behind it.
    Text #203d37, explanations #5b6b60, success and the app's green #167766, caution #8a5a14, danger #a83c3c.
    Surfaces: white cards, a light page colour, a light green tint; lines: borders of controls and softer dividers. */
-:root{--c-text:#203d37;--c-muted:#5b6b60;--c-success:#167766;--c-warn:#8a5a14;--c-danger:#a83c3c;
-  --c-card:#fff;--c-bg:#f6f8f5;--c-tint:#eaf3ee;--c-line:#dbe4de;--c-divider:#e3e9e3;--c-focus:#b86e00}
-dialog{color:var(--c-text)}
-.leaflet-bar a,.leaflet-bar a:hover{color:var(--c-text)}
+:root {
+  --c-text: #203d37;
+  --c-muted: #5b6b60;
+  --c-success: #167766;
+  --c-warn: #8a5a14;
+  --c-danger: #a83c3c;
+  --c-card: #fff;
+  --c-bg: #f6f8f5;
+  --c-tint: #eaf3ee;
+  --c-line: #dbe4de;
+  --c-divider: #e3e9e3;
+  --c-focus: #b86e00;
+}
+dialog {
+  color: var(--c-text);
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  color: var(--c-text);
+}
 
 /* Phones: the "add to home screen" notice is the same thin row as on low screens: one line of words (two on the
    narrowest phones), a green "追加" without a box, and the close button. */
-@media(max-width:700px){
-  .install-notice{padding:2px 12px;gap:8px}
-  .install-lead{display:none}
-  .install-message{padding:4px 0}
-  .install-message strong{display:block;font-size:13px;line-height:1.4}
-  .install-message p{margin-top:2px}
-  .install-notice .quiet.has-icon{min-height:44px;padding:0 12px;font-size:13px;font-weight:650;color:var(--c-success);background:transparent;border:0;white-space:nowrap;flex-shrink:0}
-  .install-dismiss{height:44px;min-height:44px}
+@media (max-width: 700px) {
+  .install-notice {
+    padding: 2px 12px;
+    gap: 8px;
+  }
+  .install-lead {
+    display: none;
+  }
+  .install-message {
+    padding: 4px 0;
+  }
+  .install-message strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .install-message p {
+    margin-top: 2px;
+  }
+  .install-notice .quiet.has-icon {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--c-success);
+    background: transparent;
+    border: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .install-dismiss {
+    height: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Friends: every button at the end of a row is 44px high and at least 80px wide, and they all end on one line on the right
    (the light box of waiting requests reaches into the side space, so its rows line up with the rest). */
-.friend-row button{min-width:80px;height:44px;min-height:44px;justify-content:center}
-.friend-incoming{margin-left:-14px;margin-right:-14px}
+.friend-row button {
+  min-width: 80px;
+  height: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.friend-incoming {
+  margin-left: -14px;
+  margin-right: -14px;
+}
 
 /* Keyboard focus: one ring everywhere, 3px, 2px away from the element, in a colour that stands out at least 3:1
    from the light backgrounds and the map. Things inside a scrolling list draw it just inside so it is not cut off. */
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,
-[tabindex]:focus-visible,.quest-info summary:focus-visible,.quest-filter-row select:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
-.list .memory:focus-visible,.place-photo-list .memory:focus-visible,.settings-item:focus-visible,.install-notice button:focus-visible,
-.leaflet-control-attribution a:focus-visible,.leaflet-container:focus-visible{outline-offset:-3px}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.quest-info summary:focus-visible,
+.quest-filter-row select:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.list .memory:focus-visible,
+.place-photo-list .memory:focus-visible,
+.settings-item:focus-visible,
+.install-notice button:focus-visible,
+.leaflet-control-attribution a:focus-visible,
+.leaflet-container:focus-visible {
+  outline-offset: -3px;
+}
 
 /* Many photos: a heading for each month in the list, staying at the top while that month scrolls by. */
-.list-month{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:8px;margin:0 0 4px;padding:10px 0 6px;background:var(--c-bg);box-shadow:0 1px 0 var(--c-divider);font-size:14px;font-weight:650}
-.list-month small{font-size:12px;font-weight:400;color:var(--c-muted)}
+.list-month {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 10px 0 6px;
+  background: var(--c-bg);
+  box-shadow: 0 1px 0 var(--c-divider);
+  font-size: 14px;
+  font-weight: 650;
+}
+.list-month small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--c-muted);
+}
 /* The number on a pin of several photos: one size for every pin, digits of equal width. */
-.photo-pin-count{min-width:24px;height:24px;padding:0 6px;border-radius:var(--r-pill);font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;letter-spacing:-.2px;background:var(--c-success)}
-.leaflet-marker-icon:focus-visible{border-radius:var(--r-button)}
+.photo-pin-count {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+  background: var(--c-success);
+}
+.leaflet-marker-icon:focus-visible {
+  border-radius: var(--r-button);
+}
 
 /* Until a small picture is ready, an empty box of the same size keeps the list from jumping. */
-.photo-placeholder{display:block;flex-shrink:0;width:58px;height:58px;border-radius:var(--r-small);background:var(--c-tint)}
-.friend-thumb .photo-placeholder{width:100%;height:100%;border-radius:0}
+.photo-placeholder {
+  display: block;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--r-small);
+  background: var(--c-tint);
+}
+.friend-thumb .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
 /* The list of photos at one spot: month headings on white, staying at the top of the screen while it scrolls. */
-.place-photo-list .list-month{top:-22px;background:var(--c-card);margin:0 0 6px}
+.place-photo-list .list-month {
+  top: -22px;
+  background: var(--c-card);
+  margin: 0 0 6px;
+}
 
 /* Messages: a zero-height strip under the header and the "add to home screen" notice holds them, so they never cover
    the notice or its close button. They stay clear of the map's corner buttons and let taps through. */
-.status-anchor{position:relative;flex:none;height:0;z-index:2000}
-#status{position:absolute;top:8px;max-width:min(600px,calc(100vw - 128px));pointer-events:none;line-height:1.6;word-break:auto-phrase;text-wrap:balance}
-@media(max-width:420px){#status{padding-left:16px;padding-right:16px}}
+.status-anchor {
+  position: relative;
+  flex: none;
+  height: 0;
+  z-index: 2000;
+}
+#status {
+  position: absolute;
+  top: 8px;
+  max-width: min(600px, calc(100vw - 128px));
+  pointer-events: none;
+  line-height: 1.6;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+@media (max-width: 420px) {
+  #status {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
 
 /* Phones held sideways: the conquest controls and "攻略について" sit in a column on the left (like the photo list),
    so the map keeps the full height and the whole country stays in view even with the explanation open. */
-@media(max-height:500px) and (min-width:560px){
-  .conquest-view{display:grid;grid-template-columns:min(330px,40%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-  .quest-dashboard{grid-column:1;grid-row:1;display:block;padding-top:10px;padding-bottom:10px;border-bottom:0;border-right:1px solid var(--c-divider)}
-  .quest-progress-row{flex-wrap:wrap;gap:4px 8px}
-  .quest-progress-row progress{position:static;width:100%;height:4px}
-  .quest-filter-row{margin-top:8px}
-  .quest-filter-row select{max-width:none}
-  .conquest-map-wrap{grid-column:2;grid-row:1/span 2}
-  .quest-info{grid-column:1;grid-row:2;max-height:none;border-right:1px solid var(--c-divider);border-top:1px solid var(--c-divider)}
+@media (max-height: 500px) and (min-width: 560px) {
+  .conquest-view {
+    display: grid;
+    grid-template-columns: min(330px, 40%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .quest-dashboard {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 0;
+    border-right: 1px solid var(--c-divider);
+  }
+  .quest-progress-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .quest-progress-row progress {
+    position: static;
+    width: 100%;
+    height: 4px;
+  }
+  .quest-filter-row {
+    margin-top: 8px;
+  }
+  .quest-filter-row select {
+    max-width: none;
+  }
+  .conquest-map-wrap {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .quest-info {
+    grid-column: 1;
+    grid-row: 2;
+    max-height: none;
+    border-right: 1px solid var(--c-divider);
+    border-top: 1px solid var(--c-divider);
+  }
   /* The narrower map has its credits on one line at the bottom; the city card sits just above them. */
-  .conquest-city{left:12px;bottom:36px;max-width:calc(100% - 24px)}
+  .conquest-city {
+    left: 12px;
+    bottom: 36px;
+    max-width: calc(100% - 24px);
+  }
 }
 
 /* Save screen, photo and small map side by side: the map credits sit on one line under the pictures, not over the map. */
-.place-credit{display:none;margin:-6px 0 0;font-size:11px;line-height:1.5;color:var(--c-muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.place-credit a{color:#0078a8;text-decoration:none}
-@media(max-height:700px) and (min-height:501px){
-  .save-visuals.has-map .place-credit{display:block;grid-column:1/-1}
-  .save-visuals.has-map .place-preview .leaflet-control-attribution{display:none}
+.place-credit {
+  display: none;
+  margin: -6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--c-muted);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.place-credit a {
+  color: #0078a8;
+  text-decoration: none;
+}
+@media (max-height: 700px) and (min-height: 501px) {
+  .save-visuals.has-map .place-credit {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .save-visuals.has-map .place-preview .leaflet-control-attribution {
+    display: none;
+  }
 }
 
 /* Friends, "写真を共有": the name and the day each keep to one line, so every row has the same height. */
-.friend-photo-row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.friend-photo-row>span small{overflow:hidden;text-overflow:ellipsis}
+.friend-photo-row > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.friend-photo-row > span small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

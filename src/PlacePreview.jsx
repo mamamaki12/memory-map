@@ -9,7 +9,8 @@ export default function PlacePreview({ lat, lng, blob }) {
   const markerRef = useRef(null);
   // Put the pin's tip a little below the middle so the whole photo pin fits in the low map.
   const centre = () => {
-    const map = mapRef.current, marker = markerRef.current;
+    const map = mapRef.current,
+      marker = markerRef.current;
     if (!map || !marker) return;
     map.setView(marker.getLatLng(), 16, { animate: false });
     // In the low side-by-side map the pin is drawn smaller and kept above the map credits.
@@ -17,8 +18,15 @@ export default function PlacePreview({ lat, lng, blob }) {
   };
   useEffect(() => {
     const map = L.map(container.current, {
-      zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false,
-      boxZoom: false, keyboard: false, tap: false, attributionControl: true,
+      zoomControl: false,
+      dragging: false,
+      touchZoom: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      tap: false,
+      attributionControl: true,
     });
     map.attributionControl.setPrefix(false);
     addBaseMap(map);
@@ -29,7 +37,12 @@ export default function PlacePreview({ lat, lng, blob }) {
       centre();
     });
     observer.observe(container.current);
-    return () => { observer.disconnect(); map.remove(); mapRef.current = null; markerRef.current = null; };
+    return () => {
+      observer.disconnect();
+      map.remove();
+      mapRef.current = null;
+      markerRef.current = null;
+    };
   }, []);
   useEffect(() => {
     const map = mapRef.current;
@@ -43,16 +56,29 @@ export default function PlacePreview({ lat, lng, blob }) {
     pin.firstChild.className = 'photo-pin-caption';
     const marker = L.marker([lat, lng], {
       icon: L.divIcon({ html: pin, className: '', iconSize: [62, 82], iconAnchor: [31, 90] }),
-      interactive: false, keyboard: false,
+      interactive: false,
+      keyboard: false,
     }).addTo(map);
     markerRef.current = marker;
     centre();
-    return () => { marker.remove(); URL.revokeObjectURL(url); };
+    return () => {
+      marker.remove();
+      URL.revokeObjectURL(url);
+    };
   }, [lat, lng, blob]);
   // In the narrow side-by-side layout the map credits do not fit on the small map, so they sit on one line under it instead.
-  return <>
-    <div className="place-preview" ref={container} />
-    <p className="place-credit">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors
-      {usesCarto && <> &copy; <a href="https://carto.com/attribution/">CARTO</a></>}</p>
-  </>;
+  return (
+    <>
+      <div className="place-preview" ref={container} />
+      <p className="place-credit">
+        &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors
+        {usesCarto && (
+          <>
+            {' '}
+            &copy; <a href="https://carto.com/attribution/">CARTO</a>
+          </>
+        )}
+      </p>
+    </>
+  );
 }

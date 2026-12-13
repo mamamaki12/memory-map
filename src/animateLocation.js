@@ -1,11 +1,15 @@
 // Interpolate display coordinates only; acquired GPS coordinates remain untouched.
 export function animateLocation({
-  from, to, onFrame, duration = 1000,
+  from,
+  to,
+  onFrame,
+  duration = 1000,
   requestFrame = requestAnimationFrame,
   cancelFrame = cancelAnimationFrame,
   now = () => performance.now(),
 }) {
-  let frame = null, stopped = false;
+  let frame = null,
+    stopped = false;
   const start = now();
   const longitudeDelta = ((to.lng - from.lng + 540) % 360) - 180;
   function tick(time) {
@@ -21,5 +25,8 @@ export function animateLocation({
     else frame = null;
   }
   frame = requestFrame(tick);
-  return () => { stopped = true; if (frame !== null) cancelFrame(frame); };
+  return () => {
+    stopped = true;
+    if (frame !== null) cancelFrame(frame);
+  };
 }
