@@ -6,7 +6,12 @@ export function monthGroups(photos) {
     const key = day.getFullYear() + '-' + (day.getMonth() + 1);
     const last = groups[groups.length - 1];
     if (last?.key === key) last.photos.push(photo);
-    else groups.push({ key, label: day.getFullYear() + '年' + (day.getMonth() + 1) + '月', photos: [photo] });
+    else
+      groups.push({
+        key,
+        label: day.getFullYear() + '年' + (day.getMonth() + 1) + '月',
+        photos: [photo],
+      });
   }
   return groups;
 }

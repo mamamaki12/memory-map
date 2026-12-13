@@ -5,7 +5,9 @@
 export function groupPins(points, { width, height, gap = 8 }) {
   const groups = [];
   for (const point of points) {
-    const group = groups.find(g => Math.abs(g.x - point.x) < width + gap && Math.abs(g.y - point.y) < height + gap);
+    const group = groups.find(
+      (g) => Math.abs(g.x - point.x) < width + gap && Math.abs(g.y - point.y) < height + gap,
+    );
     if (group) group.items.push(point.item);
     else groups.push({ x: point.x, y: point.y, items: [point.item] });
   }
